@@ -21,4 +21,12 @@ func _process(delta: float) -> void:
 	if Input.is_action_pressed("jump"):
 		player.position.y -= jump
 		
+	if Input.is_action_pressed("rpunch"):
+		$right_arm.scale.x = -8
+		
+	else:
+		$right_arm.scale.x = 4
+		
+		
+		
 	move_and_slide()

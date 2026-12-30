@@ -3,6 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://b8gc63ksj45bq" path="res://icon.svg" id="1_80nbo"]
 [ext_resource type="Script" uid="uid://bxedys5qimn2b" path="res://player.gd" id="1_e2o6t"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_feb5d"]
+size = Vector2(20.75, 19)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e2o6t"]
 size = Vector2(101, 90)
 metadata/_yhde_id = "3768c451-665d-42af-9f6c-8f8a7f5b4e6a"
@@ -22,6 +25,19 @@ metadata/_tc_uuid = "9175673229735187918"
 script = ExtResource("1_e2o6t")
 metadata/_yhde_id = "2ea342da-ba22-40a8-9089-e5c9f1681f8a"
 metadata/_tc_uuid = "3922622821726567796"
+
+[node name="right_arm" type="Area2D" parent="player" unique_id=1685235236]
+position = Vector2(567, 374)
+scale = Vector2(4, 1)
+
+[node name="rarm" type="Sprite2D" parent="player/right_arm" unique_id=852366724]
+position = Vector2(0, -2.1457672e-06)
+scale = Vector2(0.16894531, 0.14843754)
+texture = ExtResource("1_80nbo")
+
+[node name="rarm2" type="CollisionShape2D" parent="player/right_arm" unique_id=1980849186]
+position = Vector2(0.25, 0)
+shape = SubResource("RectangleShape2D_feb5d")
 
 [node name="Icon" type="Sprite2D" parent="player" unique_id=633399217]
 position = Vector2(522.5, 380.5)
