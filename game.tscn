@@ -45,6 +45,11 @@ metadata/_tc_uuid = "8137934869098016962"
 metadata/_yhde_id = "47d7a049-b046-4cd4-ab67-37934fb433cd"
 metadata/_tc_uuid = "1188462872554667955"
 
+[node name="Icon" type="Sprite2D" parent="StaticBody2D" unique_id=2140153641]
+position = Vector2(571, 645)
+scale = Vector2(9.34375, 1.078125)
+texture = ExtResource("1_80nbo")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=441522015]
 position = Vector2(579, 645)
 shape = SubResource("RectangleShape2D_fc0e3")
