@@ -14,9 +14,11 @@ func _physics_process(delta: float) -> void:
 	
 	if Input.is_action_pressed("right"):
 		player.position.x += speed
+		player.rotation_degrees = 0
 		
 	if Input.is_action_pressed("left"):
 		player.position.x -= speed
+		player.rotation_degrees = 180
 		
 	if Input.is_action_pressed("jump"):
 		player.position.y -= jump

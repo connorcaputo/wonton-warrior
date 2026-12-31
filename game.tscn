@@ -22,12 +22,13 @@ metadata/_yhde_id = "fe20d7ba-f8d4-54f9-ad55-9241fc606886"
 metadata/_tc_uuid = "9175673229735187918"
 
 [node name="player" type="CharacterBody2D" parent="." unique_id=1591121966]
+position = Vector2(452, 373)
 script = ExtResource("1_e2o6t")
 metadata/_yhde_id = "2ea342da-ba22-40a8-9089-e5c9f1681f8a"
 metadata/_tc_uuid = "3922622821726567796"
 
 [node name="right_arm" type="Area2D" parent="player" unique_id=1685235236]
-position = Vector2(567, 374)
+position = Vector2(50, 0)
 scale = Vector2(4, 1)
 
 [node name="rarm" type="Sprite2D" parent="player/right_arm" unique_id=852366724]
@@ -40,14 +41,13 @@ position = Vector2(0.25, 0)
 shape = SubResource("RectangleShape2D_feb5d")
 
 [node name="Icon" type="Sprite2D" parent="player" unique_id=633399217]
-position = Vector2(522.5, 380.5)
 scale = Vector2(0.8203123, 0.7109375)
 texture = ExtResource("1_80nbo")
 metadata/_yhde_id = "35d4fd39-6b82-4601-b641-b48973a1e815"
 metadata/_tc_uuid = "6842815631296571489"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=1897430634]
-position = Vector2(523, 376)
+position = Vector2(1, 1)
 shape = SubResource("RectangleShape2D_e2o6t")
 metadata/_yhde_id = "173fee32-e38d-44a2-9fb1-1598af142967"
 metadata/_tc_uuid = "7423403830259585103"
