@@ -1,7 +1,7 @@
 extends CharacterBody2D
-var speed = 15
+var speed = 20
 @onready var player: CharacterBody2D = $"."
-var jump = 10
+var jump = 15
 var gravity = 20
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -11,6 +11,9 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	velocity.y = velocity.y + gravity
+	
+	
+	
 	
 	if Input.is_action_pressed("right"):
 		player.position.x += speed
@@ -31,4 +34,14 @@ func _physics_process(delta: float) -> void:
 		
 		
 		
+		
+		
+	if $"../pounce_monmster/RayCast2D".is_colliding():
+		$"../pounce_monmster/retreating".play("attack")
+		$"../pounce_monmster/retreat".start()
+		
 	move_and_slide()
+
+
+func _on_retreat_timeout() -> void:
+	$"../pounce_monmster/retreating".play("retreat")

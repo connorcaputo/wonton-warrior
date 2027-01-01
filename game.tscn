@@ -17,12 +17,70 @@ metadata/_yhde_id = "a52e63b2-37d4-46fc-8b90-c29ba33cae14"
 size = Vector2(1183, 135)
 metadata/_yhde_id = "ebda1d49-a018-47a0-b41b-26b4f453deda"
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7jktm"]
+size = Vector2(125, 121)
+
+[sub_resource type="Animation" id="Animation_e2o6t"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("pounce:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1062, 64)]
+}
+
+[sub_resource type="Animation" id="Animation_feb5d"]
+resource_name = "attack"
+length = 0.56666666
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("pounce:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335, 0.1, 0.16666667, 0.26666668, 0.33333334, 0.43333334, 0.53333336),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1062, 64), Vector2(1030, 90), Vector2(985, 127.99997), Vector2(944, 163), Vector2(893, 203.99997), Vector2(836, 252.00003), Vector2(795, 288.99997)]
+}
+
+[sub_resource type="Animation" id="Animation_fc0e3"]
+resource_name = "retreat"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("pounce:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.16666667, 0.23333333, 0.3, 0.36666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(793, 289), Vector2(838, 252), Vector2(891, 207.00003), Vector2(947, 159.00003), Vector2(995, 120.99997), Vector2(1033, 90)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7jktm"]
+_data = {
+&"RESET": SubResource("Animation_e2o6t"),
+&"attack": SubResource("Animation_feb5d"),
+&"retreat": SubResource("Animation_fc0e3")
+}
+
 [node name="Node2D" type="Node2D" unique_id=1592408620]
 metadata/_yhde_id = "fe20d7ba-f8d4-54f9-ad55-9241fc606886"
 metadata/_tc_uuid = "9175673229735187918"
 
 [node name="player" type="CharacterBody2D" parent="." unique_id=1591121966]
 position = Vector2(452, 373)
+collision_layer = 9
+collision_mask = 9
 script = ExtResource("1_e2o6t")
 metadata/_yhde_id = "2ea342da-ba22-40a8-9089-e5c9f1681f8a"
 metadata/_tc_uuid = "3922622821726567796"
@@ -71,3 +129,30 @@ position = Vector2(579, 645)
 shape = SubResource("RectangleShape2D_fc0e3")
 metadata/_yhde_id = "d90f3c82-498b-4d88-a6f1-319a076049bb"
 metadata/_tc_uuid = "5314134767146137898"
+
+[node name="pounce_monmster" type="Node2D" parent="." unique_id=894922275]
+
+[node name="pounce" type="CharacterBody2D" parent="pounce_monmster" unique_id=2040881548]
+position = Vector2(1062, 64)
+rotation = -0.7160531
+
+[node name="Icon" type="Sprite2D" parent="pounce_monmster/pounce" unique_id=1260313008]
+modulate = Color(1, 0, 0, 1)
+texture = ExtResource("1_80nbo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pounce_monmster/pounce" unique_id=963615781]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_7jktm")
+
+[node name="RayCast2D" type="RayCast2D" parent="pounce_monmster" unique_id=188476832]
+position = Vector2(1063, 63)
+target_position = Vector2(-277, 232)
+collision_mask = 8
+
+[node name="retreat" type="Timer" parent="pounce_monmster" unique_id=1608740592]
+one_shot = true
+
+[node name="retreating" type="AnimationPlayer" parent="pounce_monmster" unique_id=200584584]
+libraries/ = SubResource("AnimationLibrary_7jktm")
+
+[connection signal="timeout" from="pounce_monmster/retreat" to="player" method="_on_retreat_timeout"]
