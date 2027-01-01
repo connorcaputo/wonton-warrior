@@ -1,7 +1,7 @@
 extends CharacterBody2D
 var speed = 15
 @onready var player: CharacterBody2D = $"."
-var jump = 10
+var jump = 15
 var gravity = 20
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
