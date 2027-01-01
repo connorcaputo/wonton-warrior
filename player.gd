@@ -1,7 +1,10 @@
 extends CharacterBody2D
 var speed = 15
 @onready var player: CharacterBody2D = $"."
-var jump = 10
+#jump
+var jump = .002
+var jump_valid = 0
+var jump_smooth = 20000
 var gravity = 20
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -10,8 +13,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	velocity.y = velocity.y + gravity
 	
+	velocity.y = velocity.y + gravity
 	
 	
 	
@@ -24,9 +27,13 @@ func _physics_process(delta: float) -> void:
 		$right_arm.rotation_degrees = 180
 		
 	if Input.is_action_pressed("jump"):
-		player.position.y -= jump
-		$right_arm.rotation_degrees = -90
-		
+		while jump_valid <= jump_smooth:
+				player.position.y -= jump
+				$right_arm.rotation_degrees = -90
+				jump_valid += 1
+	if is_on_floor():
+		jump_valid = 0
+				
 	if Input.is_action_pressed("rpunch"):
 		$right_arm.scale.x = 8
 		
