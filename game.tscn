@@ -81,7 +81,6 @@ metadata/_tc_uuid = "9175673229735187918"
 position = Vector2(437, 373)
 collision_layer = 9
 collision_mask = 9
->>>>>>> c19c08ba93666ef0f5c5b5be5aea136fb82bdc3b
 script = ExtResource("1_e2o6t")
 metadata/_yhde_id = "2ea342da-ba22-40a8-9089-e5c9f1681f8a"
 metadata/_tc_uuid = "3922622821726567796"
