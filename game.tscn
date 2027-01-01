@@ -78,7 +78,7 @@ metadata/_yhde_id = "fe20d7ba-f8d4-54f9-ad55-9241fc606886"
 metadata/_tc_uuid = "9175673229735187918"
 
 [node name="player" type="CharacterBody2D" parent="." unique_id=1591121966]
-position = Vector2(452, 373)
+position = Vector2(437, 373)
 collision_layer = 9
 collision_mask = 9
 script = ExtResource("1_e2o6t")
