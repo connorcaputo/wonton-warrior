@@ -12,6 +12,9 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	velocity.y = velocity.y + gravity
 	
+	
+	
+	
 	if Input.is_action_pressed("right"):
 		player.position.x += speed
 		$right_arm.rotation_degrees = 0
@@ -32,4 +35,14 @@ func _physics_process(delta: float) -> void:
 		
 		
 		
+		
+		
+	if $"../pounce_monmster/RayCast2D".is_colliding():
+		$"../pounce_monmster/retreating".play("attack")
+		$"../pounce_monmster/retreat".start()
+		
 	move_and_slide()
+
+
+func _on_retreat_timeout() -> void:
+	$"../pounce_monmster/retreating".play("retreat")
