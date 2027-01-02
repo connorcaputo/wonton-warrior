@@ -98,6 +98,11 @@ region = Rect2(11000, 0, 500, 500)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_80cx4"]
 animations = [{
+"frames": [],
+"loop": 1,
+"name": &"slash_1",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_fc0e3")
@@ -264,7 +269,7 @@ position = Vector2(18, -29.000006)
 rotation = 1.5707964
 scale = Vector2(3.2395208, 0.34565312)
 sprite_frames = SubResource("SpriteFrames_80cx4")
-animation = &"stab"
+animation = &"slash_1"
 autoplay = "stab"
 
 [node name="rarm2" type="CollisionShape2D" parent="player/right_arm" unique_id=1980849186]
