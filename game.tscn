@@ -248,6 +248,23 @@ _data = {
 &"retreat": SubResource("Animation_fc0e3")
 }
 
+[sub_resource type="GDScript" id="GDScript_dir6y"]
+script/source = "extends CharacterBody2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	look_at($\"../../player\".position)
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ryrav"]
+size = Vector2(115, 111)
+
 [node name="Node2D" type="Node2D" unique_id=1592408620]
 metadata/_yhde_id = "fe20d7ba-f8d4-54f9-ad55-9241fc606886"
 metadata/_tc_uuid = "9175673229735187918"
@@ -332,5 +349,24 @@ one_shot = true
 
 [node name="retreating" type="AnimationPlayer" parent="pounce_monmster" unique_id=200584584]
 libraries/ = SubResource("AnimationLibrary_7jktm")
+
+[node name="sniper" type="Node2D" parent="." unique_id=177629683]
+
+[node name="sniper" type="CharacterBody2D" parent="sniper" unique_id=7834962]
+position = Vector2(72, 70)
+script = SubResource("GDScript_dir6y")
+
+[node name="Icon" type="Sprite2D" parent="sniper/sniper" unique_id=344737450]
+modulate = Color(0, 1, 0, 1)
+position = Vector2(3.8146973e-06, 3)
+scale = Vector2(0.9140625, 0.90625)
+texture = ExtResource("1_80nbo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="sniper/sniper" unique_id=778718712]
+position = Vector2(2, 3)
+shape = SubResource("RectangleShape2D_ryrav")
+
+[node name="RayCast2D" type="RayCast2D" parent="sniper/sniper" unique_id=400577523]
+target_position = Vector2(1375, -3)
 
 [connection signal="timeout" from="pounce_monmster/retreat" to="player" method="_on_retreat_timeout"]
