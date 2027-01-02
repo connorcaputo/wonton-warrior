@@ -4,7 +4,7 @@ var speed = 15
 #jump
 var jump = .002
 var jump_valid = 0
-var jump_smooth = 20000
+var jump_smooth = 40000
 var gravity = 20
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
